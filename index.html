@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>空きコマ暇つぶし提案</title>
+</head>
+<body>
+  <h1>空きコマ暇つぶし提案</h1>
+  <form action="./result.html" method="get">
+    <p>
+      予算:
+      <select name="hiyou">
+        <option value="500">500円</option>
+        <option value="1000">1000円</option>
+        <option value="1500">1500円</option>
+        <option value="2000">2000円</option>
+        <option value="2500">2500円</option>
+        <option value="3000">3000円</option>
+      </select>
+    </p>
+    <p>
+      暇な時間:
+      <select name="himana_jikan">
+        <option value="30">30分</option>
+        <option value="60">60分</option>
+        <option value="90">90分</option>
+        <option value="120">120分</option>
+        <option value="150">150分</option>
+        <option value="180">180分</option>
+      </select>
+    </p>
+    <p>
+      人数:
+      <input type="radio" name="number of people" value="one" required>一人
+      <input type="radio" name="number of people" value="hukusunin" required>複数人
+    </p>
+    <button type="submit">検索</button>
+  </form>
+</body>
+</html>
