@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>近大ヒマナビ</title>
+  <link rel="stylesheet" href="./CSS/sample.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner page-width">
+      <span class="site-brand">近大ヒマナビ</span>
+      <p class="site-campus">近畿大学 東大阪キャンパス</p>
+    </div>
+  </header>
+
+  <main class="search-page page-width">
+    <section class="search-hero">
+      <h1 class="search-hero__title">次の授業まで、<br>何しよう？</h1>
+      <p class="search-hero__lead">空き時間・予算・人数に合わせて、近大周辺でできることを探そう。</p>
+      <div class="search-hero__compass" aria-hidden="true"></div>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-heading">
+      <h2 id="search-heading">条件を選ぶ</h2>
+      <form class="search-form" action="./result.html" method="get">
+        <div class="search-field">
+          <label for="free-time">空き時間</label>
+          <select id="free-time" name="himana_jikan">
+            <option value="30">30分</option>
+            <option value="60">60分</option>
+            <option value="90">90分</option>
+            <option value="120">120分</option>
+            <option value="150">150分</option>
+            <option value="180">180分</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="budget">予算</label>
+          <select id="budget" name="hiyou">
+            <option value="500">500円</option>
+            <option value="1000">1000円</option>
+            <option value="1500">1500円</option>
+            <option value="2000">2000円</option>
+            <option value="2500">2500円</option>
+            <option value="3000">3000円</option>
+          </select>
+        </div>
+        <fieldset class="people-field">
+          <legend>人数</legend>
+          <div class="people-options">
+            <label class="people-option">
+              <input type="radio" name="number of people" value="one" required>
+              一人
+            </label>
+            <label class="people-option">
+              <input type="radio" name="number of people" value="hukusunin" required>
+              複数人
+            </label>
+          </div>
+        </fieldset>
+        <button class="search-submit" type="submit">おすすめを探す <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

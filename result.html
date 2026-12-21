@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>検索結果 | 近大ヒマナビ</title>
+  <link rel="stylesheet" href="./CSS/sample.css">
+  <script src="./data/idea-file-data.js" defer></script>
+  <script type="text/javascript" src="./js/search.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner page-width">
+      <a class="site-brand" href="./index.html">近大ヒマナビ</a>
+      <p class="site-campus">近畿大学 東大阪キャンパス</p>
+    </div>
+  </header>
+
+  <main class="results-page page-width">
+    <a class="back-link" href="./index.html"><span aria-hidden="true">←</span> 検索画面に戻る</a>
+    <div class="results-header">
+      <h1>検索結果</h1>
+      <button id="toggle-favorites" type="button" aria-pressed="false">お気に入りを表示</button>
+    </div>
+    <div id="para"></div>
+    <p class="results-empty" role="status">おすすめを読み込んでいます。</p>
+
+    <details class="image-credits">
+      <summary>画像クレジット</summary>
+      <p>写真はカードに合わせてトリミング・縮小し、WebP形式に変換しています。「イメージ画像」は活動を表す生成画像です。</p>
+      <ul>
+        <li>アカデミックシアター館内 — <a href="https://www.kindai.ac.jp/news-pr/royalty-free/">近畿大学の配布写真</a></li>
+        <li>英語村E³、ALL DAY COFFEE、ブロッサムカフェ、ACTのイメージ画像 — <a href="https://www.kindai.ac.jp/news-pr/royalty-free/">近畿大学の施設写真</a>を参照して作成</li>
+        <li>近大まぜそばのイメージ画像 — <a href="https://www.kindai.ac.jp/e540a8c739efd7fd6b358d3f444cb90033eeb24e.pdf#page=34">近畿大学の紹介資料</a>で確認した盛り付けを参考に作成</li>
+        <li>近畿大学 東大阪キャンパス C館 — <a href="https://commons.wikimedia.org/wiki/File:Building_C_of_Higashi-Osaka_Campus.jpg">HTY-001</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</li>
+        <li>近大通りの飲食・おやつ — <a href="https://commons.wikimedia.org/wiki/File:Daigakudori01.jpg">Miya.m</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</li>
+        <li>近大通りの散歩 — <a href="https://commons.wikimedia.org/wiki/File:Kinki-Univ-Street01.jpg">Hasec</a>（パブリックドメイン）</li>
+        <li>司馬遼太郎記念館 — <a href="https://commons.wikimedia.org/wiki/File:ShibaRyotaroMemorialMuseum.jpg">PlusMinus</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）</li>
+        <li>おやつ選び — <a href="https://www.pexels.com/photo/people-getting-candies-8670029/">Mikhail Nilov / Pexels</a>（<a href="https://www.pexels.com/license/">Pexelsライセンス</a>）</li>
+        <li>アリオ八尾 — <a href="https://commons.wikimedia.org/wiki/File:Ario_Yao_2019_Hato.jpg">Rebirth10</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</li>
+        <li>久宝寺緑地 — <a href="https://commons.wikimedia.org/wiki/File:Kyuhoji_Ryokuchi_Park02.JPG">Kansai explorer</a>（<a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>）</li>
+        <li>布施本町商店街 — <a href="https://commons.wikimedia.org/wiki/File:Fuse_Honmachi_Shopping_Street.jpg">Suikotei</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</li>
+        <li>大阪コリアタウン — <a href="https://commons.wikimedia.org/wiki/File:Osaka_Korea_Town_ao.jpg">Sakai Yayoi</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>）</li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>
