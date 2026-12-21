@@ -21,19 +21,59 @@ try {
 
 function renderList(list) {
   const elem = document.getElementById("para");
-  elem.textContent = ""; 
+  const photoIds = new Set([1, 2, 11, 12, 14, 18, 24, 25, 27, 28, 30]);
+  elem.textContent = "";
+  document.querySelector(".results-empty").textContent = favOnly
+    ? "お気に入りに登録したおすすめはありません。"
+    : "条件に合うおすすめはありません。";
 
   for (const element of list) {
     const newDiv = document.createElement("div");
     const h = document.createElement("h3");
-    const p1 = document.createElement("p");
     newDiv.classList.add("result-card");
 
+    const media = document.createElement("div");
+    media.className = "result-card__media";
+    const image = document.createElement("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => media.remove(), { once: true });
+    image.src = `./images/${element.id}.webp`;
+    media.appendChild(image);
+
+    if (!photoIds.has(element.id)) {
+      const caption = document.createElement("span");
+      caption.className = "result-card__image-label";
+      caption.textContent = "イメージ画像";
+      media.appendChild(caption);
+    }
+
+    newDiv.appendChild(media);
     h.textContent = element.name;
     newDiv.appendChild(h);
 
-    p1.textContent = ` コスト: ${element.cost}円, 時間: ${element.time}分, 説明: ${element.description}`;
-    newDiv.appendChild(p1);
+    const details = document.createElement("dl");
+    details.className = "result-card__details";
+    for (const [label, value] of [
+      ["費用", `${element.cost.toLocaleString("ja-JP")}円`],
+      ["所要時間", `${element.time}分`],
+    ]) {
+      const detail = document.createElement("div");
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const definition = document.createElement("dd");
+      definition.textContent = value;
+      detail.append(term, definition);
+      details.appendChild(detail);
+    }
+
+    const description = document.createElement("p");
+    description.className = "result-card__description";
+    const descriptionLabel = document.createElement("strong");
+    descriptionLabel.textContent = "説明";
+    description.append(descriptionLabel, element.description);
+    newDiv.append(details, description);
 
     const likeBtn = document.createElement("button");
     likeBtn.type = "button";
@@ -64,16 +104,18 @@ function renderList(list) {
   }
 }
 
-async function getData() {
-  const url = "./data/idea.json";
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`レスポンスステータス: ${response.status}`);
-    }
+async function fetchIdeas() {
+  const response = await fetch("./data/idea.json");
+  if (!response.ok) {
+    throw new Error(`レスポンスステータス: ${response.status}`);
+  }
+  return response.json();
+}
 
-    const result = await response.json();
-    allIdeas = result; 
+async function getData() {
+  try {
+    const result = location.protocol === "file:" ? LOCAL_IDEAS : await fetchIdeas();
+    allIdeas = result;
 
     const select_result = result.filter(
       (item) =>
@@ -94,6 +136,8 @@ async function getData() {
     currentList = select_result;
     renderList(currentList);
   } catch (error) {
+    document.querySelector(".results-empty").textContent =
+      "おすすめを読み込めませんでした。ページを再読み込みしてください。";
     console.error(error.message);
   }
 }
